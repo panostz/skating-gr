@@ -1,11 +1,15 @@
-// Cloudflare Workers (static assets) config for skating.gr.
+// Cloudflare Workers config for skating.gr: static site from ./dist,
+// with a small script that redirects skating.gr -> www.skating.gr.
 // Build: npm run build  ·  Deploy: npx wrangler deploy
 {
   "name": "skating-gr",
+  "main": "worker/index.js",
   "compatibility_date": "2025-11-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }
