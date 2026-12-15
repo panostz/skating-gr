@@ -6,7 +6,7 @@ import { site } from '../lib';
 const list = (await getCollection('articles', (a) => a.data.category === 'skateboarding' && !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
 ---
 <Base title="Skateboarding" description="Το τμήμα skateboarding του συλλόγου Τροχοφόροι Αθήνας: μαθήματα, contests και αθλητές στην εθνική ομάδα τροχοσανίδας.">
-  <section class="band" style="background:var(--coral);color:#fff">
+  <section class="band" style="background:var(--coral-btn);color:#fff">
     <div class="wrap">
       <nav class="crumbs" aria-label="Διαδρομή" style="color:#fff"><a href="/">Αρχική</a> / Skateboard</nav>
       <h1>Skateboarding</h1>
