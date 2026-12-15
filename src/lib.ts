@@ -26,7 +26,6 @@ export const orgLd = {
   sport: ['Roller skating', 'Inline speed skating', 'Skateboarding', 'Roller hockey', 'Aggressive inline skating'],
   address: { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'GR' },
   areaServed: ['Καλλιθέα', 'Νότια προάστια Αθήνας', 'Αθήνα'],
-  member: { '@type': 'Person', name: site.president, jobTitle: 'Πρόεδρος και προπονητής' },
   sameAs: site.socials.map((s) => s.url),
 };
 
