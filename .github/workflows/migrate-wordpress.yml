@@ -1,0 +1,26 @@
+# One-off: imports all posts from the old WordPress site into the repo, then removes itself.
+name: Migrate WordPress content
+on:
+  push:
+    paths: ['.github/workflows/migrate-wordpress.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run migrate
+      - run: npm run build   # make sure every imported article builds
+      - name: Commit imported content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/migrate-wordpress.yml
+          git add -A src/content public/uploads
+          git commit -m "Import articles, images and PDFs from the old WordPress site"
+          git push
