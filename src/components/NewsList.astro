@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from './ArticleCard.astro';
+import { cats } from '../lib';
+const { cat } = Astro.props as { cat?: keyof typeof cats };
+const list = (await getCollection('articles', (a) => !a.data.draft && (!cat || a.data.category === cat))).sort((a, b) => +b.data.date - +a.data.date);
+const here = Astro.url.pathname;
+---
+<nav class="filters" aria-label="Κατηγορίες">
+  <a href="/nea/" aria-current={!cat ? 'page' : undefined}>Όλα</a>
+  {Object.entries(cats).map(([k, v]) => <a href={v.path} aria-current={k === cat ? 'page' : undefined}>{v.label}</a>)}
+</nav>
+<div class="grid">{list.map((a) => <ArticleCard a={a} />)}</div>
+<style>
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 28px}
+  .filters a{padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:650}
+  .filters a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>

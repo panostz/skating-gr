@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib';
+---
+<Base title="Ο σύλλογος" description="Ο Αθλητικός Σύλλογος Τροχοφόροι Αθήνας (Athens Skate) με έδρα την Καλλιθέα αναπτύσσει το roller, το skateboard και το skating στην Ελλάδα.">
+  <section class="band">
+    <div class="wrap prose">
+      <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> / Ο σύλλογος</nav>
+      <h1>Ο σύλλογος</h1>
+      <p class="lead">Ο {site.legalName}, γνωστός και ως Athens Skate, είναι μη κερδοσκοπικό αθλητικό σωματείο με έδρα τον Δήμο Καλλιθέας.</p>
+      <p>Καλλιεργούμε το ολυμπιακό άθλημα του roller, την τροχοσανίδα και το skating γενικότερα. Πιστεύουμε ότι το άθλημα έχει μεγάλες δυνατότητες στη χώρα μας, και δουλεύουμε για να είναι προσιτό, ασφαλές και διασκεδαστικό για όλους.</p>
+      <h2>Ποιοι είμαστε</h2>
+      <p>Πρόεδρος του συλλόγου είναι ο {site.president}, προπονητής και Γενικός Γραμματέας της Ομοσπονδίας. Τα μαθήματα τα αναλαμβάνουν έμπειροι αθλητές των rollers σε συνεργασία με απόφοιτο ΤΕΦΑΑ.</p>
+      <h2>Διοργανώσεις</h2>
+      <ul>
+        <li><strong>Kallithea Speed</strong>, ο ετήσιος αγώνας speed skating στην Πλατεία Νερού</li>
+        <li><strong>Athens SkateCross</strong>, με τη συνεργασία της Περιφέρειας Αττικής και της Ομοσπονδίας Τροχοσανίδας</li>
+        <li><strong>Skate contests</strong>, Summer Skate Fest και καλοκαιρινά camps</li>
+      </ul>
+      <h2>Καταστατικό</h2>
+      <p>Το πλήρες καταστατικό του σωματείου είναι διαθέσιμο στη σελίδα <a href="/katastatiko/">Καταστατικό</a>.</p>
+    </div>
+  </section>
+</Base>

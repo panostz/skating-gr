@@ -1,0 +1,42 @@
+---
+import { site } from '../lib';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="ft band ink">
+  <div class="wrap cols">
+    <div>
+      <img src="/logo.png" alt="ATH SK8" width="111" height="38" class="inv" />
+      <p class="muted2">{site.legalName}. {site.tagline}.</p>
+    </div>
+    <div>
+      <h2 class="h">Επικοινωνία</h2>
+      <p><a href={`tel:${site.phone.replace(/\s/g,'')}`}>{site.phone}</a><br/>
+      <a href={`tel:${site.mobile.replace(/\s/g,'')}`}>{site.mobile}</a><br/>
+      <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div>
+      <h2 class="h">Πού προπονούμαστε</h2>
+      <ul class="plain">{site.locations.map((l) => <li><a href={l.map} rel="noopener">{l.short}</a>, {l.days}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="h">Ακολούθησέ μας</h2>
+      <ul class="soc">{site.socials.map((s) => <li><a href={s.url} rel="me noopener" aria-label={`${s.name} ${s.handle}`}><Icon name={s.name} /></a></li>)}</ul>
+    </div>
+  </div>
+  <div class="wrap small">© {year} {site.name}, Athens Skate · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a> · <a href="/admin/" rel="nofollow">Διαχείριση</a></div>
+</footer>
+<style>
+  .ft{padding:56px 0 28px}
+  .cols{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+  .inv{filter:invert(1);height:38px;width:auto;margin-bottom:14px}
+  .h{font-size:16px;letter-spacing:0;margin-bottom:10px}
+  .muted2{color:#b9bcc6}
+  .ft a{color:#fff}
+  .plain{list-style:none;padding:0;margin:0}
+  .soc{display:flex;gap:10px;list-style:none;padding:0;margin:0}
+  .soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#262830}
+  .soc a:hover{background:var(--coral)}
+  .small{margin-top:40px;padding-top:20px;border-top:1px solid #2b2d35;font-size:14px;color:#9a9eaa}
+  .small a{color:#c9ccd6}
+</style>

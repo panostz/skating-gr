@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, SITE_URL } from '../lib';
+const ld = [{ '@type': 'ContactPage', url: SITE_URL + '/epikoinonia/', about: { '@id': SITE_URL + '/#org' } }];
+---
+<Base title="Επικοινωνία" description={`Τηλέφωνα, email και σημεία προπόνησης του συλλόγου ${site.name}.`} ld={ld}>
+  <section class="band">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> / Επικοινωνία</nav>
+      <h1>Επικοινωνία</h1>
+      <div class="grid" style="margin-top:28px">
+        <div class="card"><h2 style="font-size:22px">Τηλέφωνο</h2><p><a href={`tel:${site.phone.replace(/\s/g,'')}`}>{site.phone}</a><br/><a href={`tel:${site.mobile.replace(/\s/g,'')}`}>{site.mobile}</a></p></div>
+        <div class="card"><h2 style="font-size:22px">Email</h2><p><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+        {site.locations.map((l) => <div class="card"><h2 style="font-size:22px">{l.short}</h2><p>{l.name}<br/>{l.days}</p><a href={l.map} rel="noopener">Χάρτης</a></div>)}
+      </div>
+      <h2 style="margin-top:48px">Στείλε μας μήνυμα</h2>
+      <ul class="soc">{site.socials.map((s) => <li><a class="btn" href={s.url} rel="me noopener"><Icon name={s.name} /> {s.name}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>.soc{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}</style>

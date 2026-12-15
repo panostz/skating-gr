@@ -1,0 +1,31 @@
+---
+import { site } from '../lib';
+import Icon from './Icon.astro';
+const blurb: Record<string, string> = {
+  Facebook: 'Ανακοινώσεις, αγώνες και φωτογραφίες',
+  Instagram: 'Στιγμές από τις προπονήσεις',
+  TikTok: 'Κόλπα και μικρά βίντεο',
+  YouTube: 'Αγώνες, εκπομπές και συνεντεύξεις',
+};
+---
+<section class="band blue" aria-labelledby="soc-h">
+  <div class="wrap">
+    <h2 id="soc-h">Είμαστε και στα social</h2>
+    <p class="lead">Οι προπονήσεις, οι αγώνες και τα νέα μας, κάθε εβδομάδα.</p>
+    <ul class="sg">
+      {site.socials.map((s) => (
+        <li><a href={s.url} rel="me noopener">
+          <span class="ic"><Icon name={s.name} size={28} /></span>
+          <span><strong>{s.name}</strong><br /><span class="h">{s.handle}</span><br /><span class="b">{blurb[s.name]}</span></span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .sg{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .sg a{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;background:rgba(255,255,255,.1);text-decoration:none;color:#fff;height:100%}
+  .sg a:hover{background:rgba(255,255,255,.18)}
+  .ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:14px;background:#fff;color:var(--blue)}
+  strong{font-size:18px}.h{opacity:.9}.b{font-size:15px;color:#dfe5ff}
+</style>

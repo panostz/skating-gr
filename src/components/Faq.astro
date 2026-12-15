@@ -1,0 +1,19 @@
+---
+import { site } from '../lib';
+const { limit } = Astro.props as { limit?: number };
+const items = limit ? site.faq.slice(0, limit) : site.faq;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq{display:grid;gap:10px;max-width:820px}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+  summary{cursor:pointer;font-weight:750;padding:18px 0;min-height:44px;list-style-position:outside}
+  details p{margin:0 0 18px;color:var(--muted)}
+</style>

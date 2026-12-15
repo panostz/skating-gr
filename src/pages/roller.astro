@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Schedule from '../components/Schedule.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Faq from '../components/Faq.astro';
+import { SITE_URL } from '../lib';
+const list = (await getCollection('articles', (a) => a.data.category === 'roller' && !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
+const ld = [{ '@type': 'Service', name: 'Μαθήματα roller (πατίνια) για παιδιά και ενήλικες', serviceType: 'Roller skating lessons', provider: { '@id': SITE_URL + '/#org' }, areaServed: 'Αθήνα, Καλλιθέα, Νότια προάστια', audience: { '@type': 'PeopleAudience', suggestedMinAge: 5 } }];
+---
+<Base title="Μαθήματα roller (πατίνια) για παιδιά και ενήλικες" description="Μαθήματα roller στην Καλλιθέα και στο ΚΠΙΣΝ: αρχάριοι από 5 ετών, ενήλικες, speed skating, αγωνιστικό, SkateCross, aggressive και roller hockey." ld={ld}>
+  <section class="band blue">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Διαδρομή" style="color:#dfe5ff"><a href="/">Αρχική</a> / Roller</nav>
+      <h1>Μαθήματα roller στη νότια Αθήνα</h1>
+      <p class="lead">Το πρώτο που μαθαίνουμε δεν είναι πώς να ρολάρεις, αλλά πώς να πέφτεις. Μετά έρχονται η ισορροπία, το φρένο, η ταχύτητα και, για όσους θέλουν, οι αγώνες.</p>
+      <div class="btns"><a class="btn solid" href="/skater/">Κάνε εγγραφή</a><a class="btn light" href="#ores">Ώρες τμημάτων</a></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap grid">
+      <div class="card"><h2 style="font-size:24px">Speed skating</h2><p>Πατίνια ταχύτητας, τεχνική και ομαδική κίνηση. Οι αθλητές μας τρέχουν σε αγώνες όπως το Kallithea Speed.</p></div>
+      <div class="card"><h2 style="font-size:24px">SkateCross</h2><p>Κούρσα 3 έως 5 αθλητών σε πίστα με ράμπες, εμπόδια και στροφές. <a href="/skatecross-rule-book/">Οι κανόνες</a>.</p></div>
+      <div class="card"><h2 style="font-size:24px">Aggressive inline</h2><p>Κόλπα σε ράμπες και rails στο skatepark, κάθε Σάββατο.</p></div>
+      <div class="card"><h2 style="font-size:24px">Roller hockey</h2><p>Ομαδικό παιχνίδι με πατίνια και μπαστούνια, Σάββατο 11:00–12:00.</p></div>
+    </div>
+  </section>
+  <section class="band paper" id="ores"><div class="wrap"><h2>Ώρες τμημάτων</h2><Schedule /></div></section>
+  <section class="band"><div class="wrap"><h2>Άρθρα για τα rollers</h2><div class="grid">{list.map((a) => <ArticleCard a={a} />)}</div></div></section>
+  <section class="band paper"><div class="wrap"><h2>Συχνές ερωτήσεις</h2><Faq /></div></section>
+</Base>

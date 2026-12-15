@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsList from '../../components/NewsList.astro';
+import { cats } from '../../lib';
+export function getStaticPaths() {
+  return Object.entries(cats).map(([k, v]) => ({ params: { cat: v.path.split('/')[2] }, props: { k } }));
+}
+const { k } = Astro.props as { k: keyof typeof cats };
+const c = cats[k];
+---
+<Base title={`${c.label}: νέα και άρθρα`} description={`Όλα τα άρθρα της κατηγορίας ${c.label} από τον σύλλογο Τροχοφόροι Αθήνας.`}>
+  <section class="band"><div class="wrap">
+    <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> / <a href="/nea/">Νέα</a> / {c.label}</nav>
+    <h1>{c.label}</h1>
+    <NewsList cat={k} />
+  </div></section>
+</Base>

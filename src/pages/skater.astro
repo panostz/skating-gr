@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib';
+const pdf = 'https://www.skating.gr/wp-content/uploads';
+const steps = [
+  { t: 'Συμπλήρωσε τη φόρμα εγγραφής', d: 'Η online φόρμα αθλούμενου, για παιδιά και ενήλικες.', l: [['Φόρμα εγγραφής αθλούμενου', site.registerUrl]] },
+  { t: 'Κάρτα υγείας αθλητή Ε.Ο.ΤΡ.', d: 'Εκδίδεται από καρδιολόγο (δημόσιο ή ιδιωτικό), ισχύει έναν χρόνο και στέλνεται στο info@skating.gr. Είναι υποχρεωτική σε κάθε αγώνα.', l: [['Κάρτα υγείας αθλητή (PDF)', `${pdf}/2022/02/AthlitisSkateRollerHealth.pdf`]] },
+  { t: 'Δικαιολογητικά', d: 'Αστυνομική ταυτότητα ή πιστοποιητικό γέννησης.', l: [] },
+  { t: 'Αίτηση στην Ελληνική Ομοσπονδία Τροχοσανίδας', d: 'Υπεύθυνη δήλωση με υπογραφή του ενήλικα αθλητή ή του γονέα. Παραδίδεται στη γραμματεία στις ώρες των προπονήσεων.', l: [['Υπεύθυνη δήλωση ενηλίκου (PDF)', `${pdf}/2025/11/AthlitisSkateRoller-Adult.pdf`], ['Υπεύθυνη δήλωση ανηλίκου (PDF)', `${pdf}/2025/11/AthlitisSkateRoller-BoyGirl.pdf`]] },
+];
+---
+<Base title="Εγγραφή και δελτίο αθλητή" description="Πώς γράφεσαι στον σύλλογο και πώς γίνεσαι αθλητής της Ελληνικής Ομοσπονδίας Τροχοσανίδας: φόρμα, κάρτα υγείας, δικαιολογητικά.">
+  <section class="band">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> / Εγγραφή</nav>
+      <h1>Γίνε αθλητής της ομάδας μας</h1>
+      <p class="lead">Για τα μαθήματα αρκεί η φόρμα εγγραφής. Για συμμετοχή σε αγώνες χρειάζεται και δελτίο αθλητή της Ε.Ο.ΤΡ., σε τέσσερα βήματα.</p>
+      <ol class="st">
+        {steps.map((s, i) => <li><span class="n">{i + 1}</span><div><h2>{s.t}</h2><p>{s.d}</p>{s.l.map(([t, h]) => <a class="btn" href={h} rel="noopener">{t}</a>)}</div></li>)}
+      </ol>
+      <p class="muted">Απορίες: <a href={`tel:${site.mobile.replace(/\s/g,'')}`}>{site.mobile}</a>, <a href={`tel:${site.phone.replace(/\s/g,'')}`}>{site.phone}</a>, <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .st{list-style:none;padding:0;margin:32px 0;display:grid;gap:16px;max-width:860px}
+  .st li{display:flex;gap:20px;background:var(--paper);border-radius:18px;padding:24px}
+  .n{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-weight:850;font-size:20px}
+  .st h2{font-size:22px;margin-bottom:6px}
+  .st .btn{margin:4px 8px 0 0;min-height:44px;font-size:15px;background:#fff}
+</style>

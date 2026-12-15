@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Schedule from '../components/Schedule.astro';
+import Faq from '../components/Faq.astro';
+import { site, SITE_URL } from '../lib';
+const ld = [
+  { '@type': 'FAQPage', mainEntity: site.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Αρχική', item: SITE_URL + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Πρόγραμμα', item: SITE_URL + '/programa/' } ] },
+  ...site.locations.map((l) => ({ '@type': 'SportsActivityLocation', name: l.name, hasMap: l.map, parentOrganization: { '@id': SITE_URL + '/#org' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Καλλιθέα', addressRegion: 'Αττική', addressCountry: 'GR' } })),
+];
+---
+<Base title="Πρόγραμμα μαθημάτων roller" description="Ώρες και τμήματα roller: αρχάριοι, ενήλικες, προχωρημένοι, αγωνιστικό, SkateCross, aggressive και roller hockey στο ΚΠΙΣΝ και στην Πλατεία Νερού." ld={ld}>
+  <section class="band">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> / Πρόγραμμα</nav>
+      <h1>Πρόγραμμα μαθημάτων</h1>
+      <p class="lead">Τα μαθήματα είναι για όλους. Δευτέρα και Πέμπτη στο ΚΠΙΣΝ, Σάββατο στην Πλατεία Νερού. Τα τμήματα ακολουθούν το ημερολόγιο των δημοτικών σχολείων σε έναρξη, λήξη και αργίες.</p>
+      <Schedule />
+      <p class="muted" style="margin-top:14px">Εναλλακτικά γίνονται και προπονήσεις ενδυνάμωσης και freestyle.</p>
+      <div class="btns"><a class="btn solid" href={site.registerUrl} rel="noopener">Φόρμα εγγραφής</a><a class="btn" href="/skater/">Γίνε αθλητής Ε.Ο.ΤΡ.</a></div>
+    </div>
+  </section>
+  <section class="band paper">
+    <div class="wrap grid">
+      {site.locations.map((l) => <div class="card"><h2 style="font-size:24px">{l.short}</h2><p>{l.name}</p><p><strong>{l.days}</strong></p><a href={l.map} rel="noopener">Άνοιγμα στον χάρτη</a></div>)}
+      <div class="card"><h2 style="font-size:24px">Τι χρειάζεσαι</h2><p>Ένα ζευγάρι πατίνια και πλήρες σετ προστατευτικών: κράνος, γάντια, επιαγκωνίδες και επιγονατίδες.</p><a href="/ti-xreiazesai-gia-to-proto-mathima-rollers/">Η λίστα για το πρώτο μάθημα</a></div>
+    </div>
+  </section>
+  <section class="band" id="faq">
+    <div class="wrap"><h2>Συχνές ερωτήσεις</h2><Faq /></div>
+  </section>
+</Base>

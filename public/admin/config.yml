@@ -1,0 +1,108 @@
+# CMS for skating.gr. Staff log in at https://www.skating.gr/admin/
+backend:
+  name: github
+  repo: panostz/skating-gr
+  branch: main
+  # base_url: https://<auth-worker>.workers.dev  # OAuth helper, set at deploy time
+
+locale: el
+site_url: https://www.skating.gr
+display_url: https://www.skating.gr
+logo_url: /logo.png
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: articles
+    label: Άρθρα
+    label_singular: Άρθρο
+    description: Νέα, ανακοινώσεις και άρθρα. Κάθε άρθρο εμφανίζεται αυτόματα στην αρχική, στο RSS, στο sitemap και στο llms.txt.
+    folder: src/content/articles
+    create: true
+    slug: "{{slug}}"
+    media_folder: images
+    public_folder: ./images
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    fields:
+      - { name: title, label: Τίτλος, widget: string, hint: "Σύντομος και περιγραφικός. Εμφανίζεται στο Google." }
+      - { name: description, label: Περίληψη, widget: text, hint: "1-2 προτάσεις, έως 200 χαρακτήρες. Εμφανίζεται κάτω από τον τίτλο στο Google." }
+      - { name: date, label: Ημερομηνία, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - name: category
+        label: Κατηγορία
+        widget: select
+        default: roller
+        options:
+          - { label: Roller, value: roller }
+          - { label: Skateboarding, value: skateboarding }
+          - { label: Ανακοινώσεις, value: nea }
+          - { label: Ο σύλλογος, value: syllogos }
+      - { name: image, label: Φωτογραφία, widget: image, required: false }
+      - { name: imageAlt, label: Περιγραφή φωτογραφίας, widget: string, required: false, hint: "Τι δείχνει η φωτογραφία (βοηθά Google και άτομα με προβλήματα όρασης)." }
+      - { name: youtube, label: YouTube video ID, widget: string, required: false, hint: "Το κομμάτι μετά το v= στο link, π.χ. r7ly5TvFkV4" }
+      - { name: instagram, label: Link Instagram post, widget: string, required: false }
+      - { name: author, label: Συντάκτης, widget: string, default: Τροχοφόροι Αθήνας }
+      - { name: draft, label: Πρόχειρο (να μη δημοσιευτεί), widget: boolean, default: false }
+      - { name: body, label: Κείμενο, widget: markdown }
+
+  - name: settings
+    label: Ρυθμίσεις site
+    files:
+      - name: site
+        label: Πρόγραμμα, επικοινωνία, social
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Όνομα, widget: string }
+          - { name: altName, label: Εναλλακτικό όνομα, widget: string }
+          - { name: legalName, label: Επίσημη επωνυμία, widget: string }
+          - { name: tagline, label: Σύνθημα, widget: string }
+          - { name: description, label: Περιγραφή για Google, widget: text }
+          - { name: phone, label: Τηλέφωνο, widget: string }
+          - { name: mobile, label: Κινητό, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: registerUrl, label: Link φόρμας εγγραφής, widget: string }
+          - { name: president, label: Πρόεδρος, widget: string }
+          - { name: locality, label: Πόλη, widget: string }
+          - { name: region, label: Περιφέρεια, widget: string }
+          - name: schedule
+            label: Πρόγραμμα τμημάτων
+            widget: list
+            summary: "{{group}}"
+            fields:
+              - { name: group, label: Τμήμα, widget: string }
+              - { name: level, label: Για ποιους, widget: string }
+              - { name: weekday, label: "Δευ/Πεμ (ΚΠΙΣΝ)", widget: string, required: false }
+              - { name: saturday, label: "Σάββατο", widget: string, required: false }
+              - { name: type, label: Είδος, widget: select, options: [roller, skateboard] }
+          - name: locations
+            label: Σημεία προπόνησης
+            widget: list
+            summary: "{{short}}"
+            fields:
+              - { name: id, label: Κωδικός, widget: string }
+              - { name: name, label: Πλήρες όνομα, widget: string }
+              - { name: short, label: Σύντομο όνομα, widget: string }
+              - { name: days, label: Ημέρες, widget: string }
+              - { name: map, label: Link Google Maps, widget: string }
+          - name: faq
+            label: Συχνές ερωτήσεις
+            widget: list
+            summary: "{{q}}"
+            fields:
+              - { name: q, label: Ερώτηση, widget: string }
+              - { name: a, label: Απάντηση, widget: text }
+          - name: socials
+            label: Social media
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Δίκτυο, widget: select, options: [Facebook, Instagram, TikTok, YouTube] }
+              - { name: handle, label: Όνομα χρήστη, widget: string }
+              - { name: url, label: Link, widget: string }
+          - name: youtube
+            label: Βίντεο στην αρχική
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: id, label: YouTube video ID, widget: string }
+              - { name: title, label: Τίτλος, widget: string }

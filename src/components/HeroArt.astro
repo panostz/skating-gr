@@ -1,0 +1,46 @@
+---
+// Illustration: an inline speed skate gliding over track lanes.
+---
+<svg class="art" viewBox="0 0 640 520" role="img" aria-labelledby="ha-t">
+  <title id="ha-t">Εικονογράφηση: πατίνι ταχύτητας σε πίστα</title>
+  <defs>
+    <clipPath id="ha-c"><circle cx="330" cy="260" r="240"/></clipPath>
+  </defs>
+  <circle cx="330" cy="260" r="240" fill="#13268a"/>
+  <g clip-path="url(#ha-c)">
+    <!-- track lanes -->
+    <path d="M40 420 C220 350 420 350 660 300" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+    <path d="M40 470 C240 400 440 400 660 350" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+    <path d="M40 370 C200 300 400 300 660 250" stroke="#fff" stroke-opacity=".15" stroke-width="3" fill="none"/>
+    <rect x="80" y="380" width="520" height="200" fill="#0d1c6b" opacity=".6"/>
+  </g>
+  <!-- speed lines -->
+  <g stroke="#ff5436" stroke-width="10" stroke-linecap="round">
+    <line x1="40" y1="236" x2="150" y2="236"/>
+    <line x1="10" y1="276" x2="170" y2="276"/>
+    <line x1="60" y1="316" x2="160" y2="316"/>
+  </g>
+  <!-- skate -->
+  <g transform="rotate(-8 340 300)">
+    <!-- boot -->
+    <path d="M250 130 C250 110 268 100 290 100 L360 100 C380 100 392 112 394 130 L404 236 C470 240 520 256 534 290 L536 312 L232 312 C226 270 232 200 250 130 Z" fill="#fff"/>
+    <path d="M250 130 L394 130" stroke="#111" stroke-width="6"/>
+    <path d="M300 152 l50 0 M296 178 l58 0 M294 204 l64 0" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+    <path d="M404 236 C470 240 520 256 534 290 L536 312 L420 312 Z" fill="#ff5436"/>
+    <rect x="226" y="304" width="316" height="20" rx="8" fill="#111"/>
+    <!-- frame -->
+    <path d="M232 324 L544 324 L536 356 L240 356 Z" fill="#c9cede"/>
+    <!-- wheels -->
+    <g fill="#111">
+      <circle cx="268" cy="378" r="36"/><circle cx="352" cy="378" r="36"/>
+      <circle cx="436" cy="378" r="36"/><circle cx="514" cy="378" r="36"/>
+    </g>
+    <g fill="#ffd9d1">
+      <circle cx="268" cy="378" r="12"/><circle cx="352" cy="378" r="12"/>
+      <circle cx="436" cy="378" r="12"/><circle cx="514" cy="378" r="12"/>
+    </g>
+  </g>
+  <!-- sparkle dots -->
+  <g fill="#fff"><circle cx="560" cy="120" r="6"/><circle cx="590" cy="170" r="4"/><circle cx="530" cy="80" r="3"/></g>
+</svg>
+<style>.art{width:100%;max-width:560px;margin-inline:auto}</style>

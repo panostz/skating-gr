@@ -1,0 +1,6 @@
+# Search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://www.skating.gr/sitemap-index.xml

@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { cats, fmtDate } from '../lib';
+const { a } = Astro.props as { a: any };
+const c = cats[a.data.category as keyof typeof cats];
+---
+<article class="ac">
+  <a href={`/${a.id}/`} class="pic" aria-hidden="true" tabindex="-1">
+    {a.data.image
+      ? <Image src={a.data.image} alt="" widths={[400, 800]} sizes="(max-width:600px) 100vw, 400px" />
+      : <span class={`ph ${a.data.category}`}><span>{c.label}</span></span>}
+  </a>
+  <div class="body">
+    <p class="meta"><span class={`tag ${a.data.category === 'skateboarding' ? 'sk' : ''}`}>{c.label}</span> <time datetime={a.data.date.toISOString()}>{fmtDate(a.data.date)}</time></p>
+    <h3><a href={`/${a.id}/`}>{a.data.title}</a></h3>
+    <p class="muted">{a.data.description}</p>
+  </div>
+</article>
+<style>
+  .ac{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .pic{display:block;aspect-ratio:16/10;background:var(--paper)}
+  .pic img{width:100%;height:100%;object-fit:cover}
+  .ph{display:grid;place-items:end start;height:100%;padding:18px;background:var(--blue) repeating-linear-gradient(-20deg,transparent 0 26px,rgba(255,255,255,.08) 26px 30px);color:#fff;font-weight:850;font-size:28px;letter-spacing:-.02em}
+  .ph.skateboarding{background-color:var(--coral)}
+  .ph.nea,.ph.syllogos{background-color:#111}
+  .body{padding:20px 22px 24px}
+  .meta{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  h3 a{color:var(--ink);text-decoration:none}
+  h3 a:hover{color:var(--blue)}
+  .body p:last-child{margin:0;font-size:16px}
+</style>

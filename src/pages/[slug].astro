@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Icon from '../components/Icon.astro';
+import { cats, fmtDate, SITE_URL, site } from '../lib';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles', (a) => !a.data.draft);
+  return all.map((a) => ({ params: { slug: a.id }, props: { a, all } }));
+}
+const { a, all } = Astro.props;
+const { Content } = await render(a);
+const d = a.data;
+const c = cats[d.category];
+const url = `${SITE_URL}/${a.id}/`;
+const related = all.filter((x) => x.id !== a.id && x.data.category === d.category).sort((x, y) => +y.data.date - +x.data.date).slice(0, 3);
+const ld = [
+  { '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(),
+    inLanguage: 'el-GR', mainEntityOfPage: url, url, author: { '@type': d.author === site.name ? 'Organization' : 'Person', name: d.author },
+    publisher: { '@id': SITE_URL + '/#org' }, articleSection: c.label, ...(d.image ? { image: new URL(d.image.src, SITE_URL).href } : {}),
+    ...(d.instagram ? { sameAs: d.instagram } : {}) },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Αρχική', item: SITE_URL + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Νέα', item: SITE_URL + '/nea/' },
+    { '@type': 'ListItem', position: 3, name: c.label, item: SITE_URL + c.path },
+    { '@type': 'ListItem', position: 4, name: d.title, item: url } ] },
+];
+---
+<Base title={d.title} description={d.description} type="article" image={d.image?.src} ld={ld}>
+  <article class="band">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> / <a href="/nea/">Νέα</a> / <a href={c.path}>{c.label}</a></nav>
+      <header class="ah">
+        <h1>{d.title}</h1>
+        <p class="muted"><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time> · {d.author}</p>
+      </header>
+      {d.image && <Image src={d.image} alt={d.imageAlt ?? ''} widths={[640, 1200]} sizes="(max-width:900px) 100vw, 900px" class="cover" />}
+      <div class="prose"><Content /></div>
+      {d.youtube && <div class="vid"><Video id={d.youtube} title={d.title} /></div>}
+      {d.instagram && <p class="ig"><a class="btn" href={d.instagram} rel="noopener"><Icon name="Instagram" /> Δες το post στο Instagram</a></p>}
+      <aside class="cta">
+        <p><strong>Θέλεις να δοκιμάσεις;</strong> Τα τμήματα αρχαρίων δέχονται παιδιά από 5 ετών και ενήλικες.</p>
+        <a class="btn solid" href="/programa/">Πρόγραμμα και εγγραφή</a>
+      </aside>
+    </div>
+  </article>
+  {related.length > 0 && <section class="band paper"><div class="wrap"><h2>Διάβασε επίσης</h2><div class="grid">{related.map((r) => <ArticleCard a={r} />)}</div></div></section>}
+</Base>
+<style>
+  .ah{max-width:900px;margin-bottom:24px}
+  .ah h1{font-size:clamp(32px,5vw,52px)}
+  .cover{width:100%;max-width:900px;border-radius:18px;margin-bottom:32px}
+  .vid{max-width:760px;margin:32px 0}
+  .ig{margin:24px 0}
+  .cta{max-width:70ch;margin-top:40px;padding:24px;border-radius:18px;background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .cta p{margin:0}
+</style>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { site } from '../lib';
+const list = (await getCollection('articles', (a) => a.data.category === 'skateboarding' && !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
+---
+<Base title="Skateboarding" description="Το τμήμα skateboarding του συλλόγου Τροχοφόροι Αθήνας: μαθήματα, contests και αθλητές στην εθνική ομάδα τροχοσανίδας.">
+  <section class="band" style="background:var(--coral);color:#fff">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Διαδρομή" style="color:#fff"><a href="/">Αρχική</a> / Skateboard</nav>
+      <h1>Skateboarding</h1>
+      <p class="lead" style="color:#fff">Η τροχοσανίδα είναι πλέον ολυμπιακό άθλημα. Στο skatepark του συλλόγου μάθαμε σε δεκάδες παιδιά τα πρώτα τους ollie, και αθλητές μας έφτασαν στην εθνική ομάδα.</p>
+      <div class="btns"><a class="btn light" href={`tel:${site.phone.replace(/\s/g,'')}`}>Ρώτα για το πρόγραμμα: {site.phone}</a></div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap"><h2>Νέα από το skatepark</h2><div class="grid">{list.map((a) => <ArticleCard a={a} />)}</div></div></section>
+</Base>

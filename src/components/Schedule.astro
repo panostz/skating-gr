@@ -1,0 +1,20 @@
+---
+import { site } from '../lib';
+---
+<div class="scroll">
+<table class="stack">
+  <thead><tr><th>Τμήμα</th><th>Για ποιους</th><th>ΚΠΙΣΝ</th><th>Πλατεία Νερού</th></tr></thead>
+  <tbody>
+    {site.schedule.map((r) => (
+      <tr><td><strong>{r.group}</strong></td><td>{r.level}</td><td>{r.weekday}</td><td>{r.saturday ? `Σάββατο ${r.saturday}` : ''}</td></tr>
+    ))}
+  </tbody>
+</table>
+</div>
+<script>
+  // label cells for the stacked mobile layout
+  document.querySelectorAll('table.stack').forEach((t) => {
+    const h = [...t.querySelectorAll('thead th')].map((th) => th.textContent || '');
+    t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => ((td as HTMLElement).dataset.l = h[i])));
+  });
+</script>
