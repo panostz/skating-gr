@@ -1,0 +1,11 @@
+// Cloudflare Workers (static assets) config for skating.gr.
+// Build: npm run build  ·  Deploy: npx wrangler deploy
+{
+  "name": "skating-gr",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
