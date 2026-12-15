@@ -10,12 +10,4 @@ export default defineConfig({
   trailingSlash: preview ? 'ignore' : 'always',
   build: { format: preview ? 'file' : 'directory', inlineStylesheets: 'always' },
   integrations: [sitemap({ i18n: undefined, changefreq: 'weekly' })],
-  // Old WordPress URLs -> new ones, so Google keeps the ranking.
-  redirects: {
-    '/contact-us': '/epikoinonia/',
-    '/category/news': '/nea/',
-    '/category/roller_skates': '/nea/roller/',
-    '/category/skateboarding': '/nea/skateboarding/',
-    '/category/dioikisi': '/nea/syllogos/',
-  },
 });

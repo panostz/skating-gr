@@ -1,0 +1,9 @@
+# Old WordPress URLs -> new pages (301 keeps the Google ranking)
+/contact-us/              /epikoinonia/             301
+/contact-us               /epikoinonia/             301
+/category/news/*          /nea/                     301
+/category/roller_skates/* /nea/roller/              301
+/category/skateboarding/* /nea/skateboarding/       301
+/category/dioikisi/*      /nea/syllogos/            301
+/feed/*                   /rss.xml                  301
+/wp-admin/*               /admin/                   302

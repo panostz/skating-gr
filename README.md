@@ -15,6 +15,11 @@
 | Ρυθμίσεις CMS | `public/admin/config.yml` |
 | Σελίδες | `src/pages/` |
 
+## Hosting: Cloudflare Pages
+
+Το Cloudflare Pages συνδέεται με αυτό το repo και χτίζει το site μόνο του σε κάθε αλλαγή.
+Build command: `npm run build` · Output: `dist` · Redirects: `public/_redirects` · Headers: `public/_headers`.
+
 ## Εντολές
 
 ```
