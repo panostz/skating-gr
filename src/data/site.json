@@ -3,7 +3,7 @@
   "altName": "Athens Skate",
   "legalName": "Αθλητικός Σύλλογος Τροχοφόροι Αθήνας",
   "tagline": "Σχολή roller και skateboard στην Καλλιθέα και στο ΚΠΙΣΝ",
-  "description": "Αθλητικός σύλλογος roller (πατίνια) και skateboard στη νότια Αθήνα. Μαθήματα για παιδιά από 5 ετών και ενήλικες, από αρχάριους έως αγωνιστικό τμήμα, στο ΚΠΙΣΝ και στην Πλατεία Νερού.",
+  "description": "Αθλητικός σύλλογος roller (πατίνια) και skateboard στη Αθήνα. Μαθήματα για παιδιά από 5 ετών και ενήλικες, από αρχάριους έως αγωνιστικό τμήμα, στο ΚΠΙΣΝ και στην Πλατεία Νερού.",
   "phone": "+30 210 300 7873",
   "mobile": "+30 694 491 6116",
   "email": "info@skating.gr",
@@ -11,44 +11,6 @@
   "president": "Πάνος Τζιράκης",
   "locality": "Καλλιθέα",
   "region": "Αττική",
-  "socials": [
-    {
-      "name": "Facebook",
-      "handle": "athskate",
-      "url": "https://www.facebook.com/athskate/"
-    },
-    {
-      "name": "Instagram",
-      "handle": "@athsk8",
-      "url": "https://www.instagram.com/athsk8/"
-    },
-    {
-      "name": "TikTok",
-      "handle": "@athskate",
-      "url": "https://www.tiktok.com/@athskate"
-    },
-    {
-      "name": "YouTube",
-      "handle": "@athsk8",
-      "url": "https://www.youtube.com/@athsk8"
-    }
-  ],
-  "locations": [
-    {
-      "id": "kpisn",
-      "name": "Κέντρο Πολιτισμού Ίδρυμα Σταύρος Νιάρχος (Μικρή Αγορά)",
-      "short": "ΚΠΙΣΝ",
-      "days": "Δευτέρα και Πέμπτη",
-      "map": "https://maps.app.goo.gl/qgMP1aMoK7H6eUnRA"
-    },
-    {
-      "id": "plateia-nerou",
-      "name": "Πλατεία Νερού, Ναυταθλητική Μαρίνα Καλλιθέας",
-      "short": "Πλατεία Νερού",
-      "days": "Σάββατο",
-      "map": "https://maps.app.goo.gl/a66vWS1nNgDPbRUh7"
-    }
-  ],
   "schedule": [
     {
       "group": "Roller αρχαρίων",
@@ -100,6 +62,22 @@
       "type": "roller"
     }
   ],
+  "locations": [
+    {
+      "id": "kpisn",
+      "name": "Κέντρο Πολιτισμού Ίδρυμα Σταύρος Νιάρχος (Μικρή Αγορά)",
+      "short": "ΚΠΙΣΝ",
+      "days": "Δευτέρα και Πέμπτη",
+      "map": "https://maps.app.goo.gl/qgMP1aMoK7H6eUnRA"
+    },
+    {
+      "id": "plateia-nerou",
+      "name": "Πλατεία Νερού, Ναυταθλητική Μαρίνα Καλλιθέας",
+      "short": "Πλατεία Νερού",
+      "days": "Σάββατο",
+      "map": "https://maps.app.goo.gl/a66vWS1nNgDPbRUh7"
+    }
+  ],
   "faq": [
     {
       "q": "Από ποια ηλικία μπορεί να ξεκινήσει ένα παιδί rollers;",
@@ -128,6 +106,28 @@
     {
       "q": "Πότε ξεκινούν και πότε κλείνουν τα τμήματα;",
       "a": "Ακολουθούν το ημερολόγιο των δημοτικών σχολείων σε έναρξη, λήξη και αργίες."
+    }
+  ],
+  "socials": [
+    {
+      "name": "Facebook",
+      "handle": "athskate",
+      "url": "https://www.facebook.com/athskate/"
+    },
+    {
+      "name": "Instagram",
+      "handle": "@athsk8",
+      "url": "https://www.instagram.com/athsk8/"
+    },
+    {
+      "name": "TikTok",
+      "handle": "@athskate",
+      "url": "https://www.tiktok.com/@athskate"
+    },
+    {
+      "name": "YouTube",
+      "handle": "@athsk8",
+      "url": "https://www.youtube.com/@athsk8"
     }
   ],
   "youtube": [
