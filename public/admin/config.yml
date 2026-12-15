@@ -3,7 +3,7 @@ backend:
   name: github
   repo: panostz/skating-gr
   branch: main
-  # base_url: https://<auth-worker>.workers.dev  # OAuth helper, set at deploy time
+  base_url: https://www.skating.gr  # GitHub login handled by worker/index.js (/auth, /callback)
 
 locale: el
 site_url: https://www.skating.gr
